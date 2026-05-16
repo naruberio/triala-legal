@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トリアラ - Trip Alarm</title>
+    <meta name="description" content="フライトに乗り遅れない。6回の段階的アラームで確実に搭乗をサポート。">
+    <meta name="keywords" content="トリアラ, フライトアラーム, 空港, リマインダー, 飛行機, アラーム, 旅行">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="トリアラ - Trip Alarm">
+    <meta property="og:description" content="フライトに乗り遅れない。6回の段階的アラームで確実に搭乗をサポート。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://flight-alarm.app">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        :root {
+            --primary-color: #1976D2;
+            --primary-dark: #1565C0;
+            --accent-color: #FFC107;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-color: #f5f5f5;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white);
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .store-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .store-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--white);
+            color: var(--text-color);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+
+        .store-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .features h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            background: var(--white);
+            padding: 4rem 2rem;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .price-card.recommended {
+            border-color: var(--primary-color);
+        }
+
+        .price-card.recommended::before {
+            content: 'おすすめ';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-color);
+            color: var(--text-color);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+
+        .price-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-note {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: #4CAF50;
+            margin-right: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: var(--white);
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            padding: 0.25rem 0;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+
+        /* Language Switch */
+        .lang-switch {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .lang-switch a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.75rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .feature-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">トリアラ</a>
+            <ul class="nav-links">
+                <li><a href="#features">機能</a></li>
+                <li><a href="#pricing">料金</a></li>
+                <li><a href="privacy-policy.html">プライバシー</a></li>
+                <li><a href="terms.html">利用規約</a></li>
+                <li><a href="support.html">サポート</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>フライトに乗り遅れない</h1>
+        <p>6回の段階的アラームで確実に搭乗をサポート</p>
+        <div class="store-buttons">
+            <a href="#" class="store-button">
+                <span>App Store</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <h2>主な機能</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⏰</div>
+                <h3>6段階アラーム</h3>
+                <p>搭乗3時間前から15分前まで、6回の段階的な通知で確実に搭乗をサポート</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚗</div>
+                <h3>移動時間を考慮</h3>
+                <p>空港までの移動時間を設定すれば、出発タイミングも逃しません</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✈️</div>
+                <h3>自動フライト情報取得</h3>
+                <p>便名を入力するだけで、フライト情報を自動取得（プレミアム）</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">☁️</div>
+                <h3>クラウドバックアップ</h3>
+                <p>機種変更時も安心。データをクラウドに保存（プレミアム）</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>プライバシー重視</h3>
+                <p>位置情報は収集しません。フライト情報はデバイス内で暗号化保存</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌏</div>
+                <h3>国内・国際線対応</h3>
+                <p>世界中のフライトに対応。国内線も国際線もこれ一つ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing">
+        <h2>料金プラン</h2>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>無料プラン</h3>
+                <div class="price">¥0</div>
+                <div class="price-note">ずっと無料</div>
+                <ul class="price-features">
+                    <li>フライト登録 1件</li>
+                    <li>アラーム通知 3回</li>
+                    <li>手動入力</li>
+                </ul>
+            </div>
+            <div class="price-card recommended">
+                <h3>年額プラン</h3>
+                <div class="price">¥2,400<span style="font-size: 1rem; font-weight: normal;">/年</span></div>
+                <div class="price-note">月額換算 ¥200（30%お得）</div>
+                <ul class="price-features">
+                    <li>無制限のフライト登録</li>
+                    <li>6回のフルアラーム</li>
+                    <li>フライト情報自動取得</li>
+                    <li>クラウドバックアップ</li>
+                    <li>広告非表示</li>
+                    <li>優先サポート</li>
+                </ul>
+            </div>
+            <div class="price-card">
+                <h3>月額プラン</h3>
+                <div class="price">¥300<span style="font-size: 1rem; font-weight: normal;">/月</span></div>
+                <div class="price-note">いつでも解約可能</div>
+                <ul class="price-features">
+                    <li>無制限のフライト登録</li>
+                    <li>6回のフルアラーム</li>
+                    <li>フライト情報自動取得</li>
+                    <li>クラウドバックアップ</li>
+                    <li>広告非表示</li>
+                    <li>優先サポート</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>トリアラ</h4>
+                <p style="color: #ccc;">フライトに乗り遅れない。<br>6回のアラームで確実に搭乗。</p>
+            </div>
+            <div class="footer-section">
+                <h4>リンク</h4>
+                <ul>
+                    <li><a href="#features">機能</a></li>
+                    <li><a href="#pricing">料金</a></li>
+                    <li><a href="support.html">サポート・FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>法的情報</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">プライバシーポリシー</a></li>
+                    <li><a href="terms.html">利用規約</a></li>
+                    <li><a href="legal.html">特定商取引法に基づく表記</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>お問い合わせ</h4>
+                <ul>
+                    <li><a href="mailto:support@flight-alarm.app">support@flight-alarm.app</a></li>
+                    <li><a href="https://github.com/naruberio/fright_alarm_application">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Flight Alarm App. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Language Switch -->
+    <div class="lang-switch">
+        <a href="index-en.html">English</a>
+    </div>
+</body>
+</html>

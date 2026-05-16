@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - TriAla</title>
+    <meta name="description" content="トリアラ（TriAla）のプライバシーポリシー / Privacy Policy for TriAla - Trip Alarm">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <style>
+        :root {
+            --primary-color: #1976D2;
+            --primary-dark: #1565C0;
+            --accent-color: #FFC107;
+            --text-color: #333;
+            --text-light: #666;
+            --bg-color: #f5f5f5;
+            --white: #fff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white);
+            padding: 7rem 2rem 3rem;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            opacity: 0.9;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            text-align: center;
+            padding: 1.5rem 2rem 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .lang-toggle a {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            margin: 0 0.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: 2px solid var(--primary-color);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .lang-toggle a.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .lang-toggle a:not(.active) {
+            background: var(--white);
+            color: var(--primary-color);
+        }
+
+        .lang-toggle a:hover:not(.active) {
+            background: #e3f2fd;
+        }
+
+        /* Content */
+        .content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .content-section h2 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .content-section h3 {
+            color: var(--text-color);
+            font-size: 1.125rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .content-section p {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+        }
+
+        .content-section ul,
+        .content-section ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .content-section li {
+            margin-bottom: 0.4rem;
+        }
+
+        .content-section strong {
+            color: var(--text-color);
+        }
+
+        .content-section table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .content-section th,
+        .content-section td {
+            border: 1px solid #e0e0e0;
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+        }
+
+        .content-section th {
+            background: var(--bg-color);
+            font-weight: 600;
+        }
+
+        .divider {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 3rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: var(--white);
+            padding: 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            padding: 0.25rem 0;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #444;
+            color: #999;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            .content-section table {
+                font-size: 0.8rem;
+            }
+
+            .content-section th,
+            .content-section td {
+                padding: 0.4rem 0.5rem;
+            }
+        }
+    </style>
+    <script>
+        function showLang(lang) {
+            document.getElementById('ja').style.display = lang === 'ja' ? 'block' : 'none';
+            document.getElementById('en').style.display = lang === 'en' ? 'block' : 'none';
+            document.querySelectorAll('.lang-toggle a').forEach(function(a) {
+                a.classList.toggle('active', a.getAttribute('data-lang') === lang);
+            });
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">TriAla</a>
+            <ul class="nav-links">
+                <li><a href="index.html#features">機能</a></li>
+                <li><a href="index.html#pricing">料金</a></li>
+                <li><a href="privacy-policy.html">プライバシー</a></li>
+                <li><a href="terms.html">利用規約</a></li>
+                <li><a href="support.html">サポート</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="page-header">
+        <h1>Privacy Policy</h1>
+        <p>プライバシーポリシー</p>
+    </section>
+
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <a href="javascript:showLang('ja')" data-lang="ja" class="active">日本語</a>
+        <a href="javascript:showLang('en')" data-lang="en">English</a>
+    </div>
+
+    <!-- Japanese Content -->
+    <div class="content" id="ja">
+
+        <div class="content-section">
+            <h2>プライバシーポリシー</h2>
+            <p>最終更新日: 2026年5月10日</p>
+        </div>
+
+        <div class="content-section">
+            <h2>はじめに</h2>
+            <p>「トリアラ」（以下「本アプリ」）は、ユーザーのプライバシーを尊重し、個人情報の保護に努めています。本プライバシーポリシーは、本アプリがどのような情報を収集し、どのように使用するかを説明します。</p>
+        </div>
+
+        <div class="content-section">
+            <h2>収集する情報</h2>
+
+            <h3>1. ユーザーが入力する情報</h3>
+            <p>本アプリでは、以下の情報をユーザーが任意で入力します：</p>
+            <ul>
+                <li>フライト情報（便名、出発日時、空港名など）</li>
+                <li>移動時間の設定</li>
+                <li>AviationStack APIキー（任意）</li>
+            </ul>
+            <p>これらの情報は<strong>デバイス内にのみ保存</strong>され、外部サーバーには送信されません（クラウドバックアップ機能を有効にした場合を除く）。</p>
+
+            <h3>2. アカウント情報（有料プラン利用時）</h3>
+            <p>有料プランをご利用の場合、以下の情報を収集することがあります：</p>
+            <ul>
+                <li>メールアドレス（アカウント認証用）</li>
+                <li>認証プロバイダーからの識別子（Google、Apple Sign-In利用時）</li>
+            </ul>
+
+            <h3>3. 自動的に収集される情報</h3>
+            <p>本アプリは、サービス改善のために以下の情報を収集する場合があります：</p>
+            <ul>
+                <li>アプリの使用状況（起動回数、機能使用頻度など）</li>
+                <li>クラッシュレポート（エラー発生時の技術情報）</li>
+                <li>デバイスの種類、OSバージョン</li>
+            </ul>
+            <p><strong>以下の情報は収集しません：</strong></p>
+            <ul>
+                <li>位置情報</li>
+                <li>連絡先</li>
+                <li>写真・メディア</li>
+                <li>広告ID</li>
+            </ul>
+
+            <h3>3.1. カレンダー情報（FR-014 / FR-015）</h3>
+            <p>ユーザーが「Import from Calendar」または自動同期機能（プレミアム限定）を有効にした場合、本アプリは iOS のカレンダーアプリに保存されているフライト関連のイベント情報を読み取ります。</p>
+            <ul>
+                <li><strong>取得する情報</strong>: イベントタイトル、開始時刻、終了時刻、場所、概要、URL、主催者メールアドレス、所属カレンダー名</li>
+                <li><strong>用途</strong>: フライト便名・搭乗時刻を抽出してトリアラに登録するため</li>
+                <li><strong>処理場所</strong>: すべて端末内で処理。当社サーバや外部サーバには送信しません</li>
+                <li><strong>権限</strong>: iOS の「設定 → トリアラ → カレンダー」でユーザーが任意に許可・取消可能</li>
+                <li><strong>iOS 17 以降</strong>: Full Access (フルアクセス) 権限が必要（Apple のプライバシー保護方針による）</li>
+                <li><strong>無効化</strong>: アプリ内の「設定 → Calendar Sync → Auto-sync from Calendar」トグルでオフにできます</li>
+            </ul>
+
+            <h4>取り扱う情報の例</h4>
+            <ul>
+                <li>カレンダーに記載された便名（例: NH123、JL521）</li>
+                <li>フライトの出発日時</li>
+                <li>Apple Wallet 搭乗券から自動生成されたカレンダーイベントの URL（端末内の処理にのみ使用）</li>
+            </ul>
+
+            <p><strong>カレンダー由来のフライト情報は、トリアラのローカルストレージ（暗号化 Hive データベース）にのみ保存され、外部に送信されることはありません。</strong></p>
+
+            <h3>4. 課金情報</h3>
+            <p>課金処理はApple App Storeを通じて行われます。</p>
+            <ul>
+                <li>クレジットカード情報等の決済情報は、当社では一切保持しません</li>
+                <li>課金履歴の管理はRevenueCat社のサービスを利用します</li>
+                <li>RevenueCatには匿名のユーザーIDと購入情報のみが送信されます</li>
+            </ul>
+
+            <h3>5. 外部サービスとの通信</h3>
+            <p>本アプリは、以下の外部サービスと通信する場合があります：</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>サービス</th>
+                        <th>用途</th>
+                        <th>送信される情報</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AviationStack API</td>
+                        <td>フライト情報検索</td>
+                        <td>便名、日付</td>
+                    </tr>
+                    <tr>
+                        <td>RevenueCat</td>
+                        <td>課金管理</td>
+                        <td>匿名ユーザーID、購入情報</td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Authentication</td>
+                        <td>アカウント認証</td>
+                        <td>メールアドレス、認証トークン</td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Analytics</td>
+                        <td>使用状況分析</td>
+                        <td>匿名の使用統計</td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Crashlytics</td>
+                        <td>クラッシュ分析</td>
+                        <td>エラー情報、デバイス情報</td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Firestore</td>
+                        <td>クラウド同期</td>
+                        <td>フライト情報（有料プラン）</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>情報の使用目的</h2>
+            <p>収集した情報は、以下の目的でのみ使用されます：</p>
+            <ol>
+                <li>アラーム時刻の計算と通知の送信</li>
+                <li>フライト情報の表示</li>
+                <li>課金状態の管理と確認</li>
+                <li>クラウドバックアップ（有料プラン）</li>
+                <li>サービスの改善とバグ修正</li>
+                <li>カスタマーサポートの提供</li>
+            </ol>
+        </div>
+
+        <div class="content-section">
+            <h2>情報の保存</h2>
+
+            <h3>ローカルストレージ</h3>
+            <ul>
+                <li>すべてのフライト情報はデバイス内に暗号化して保存されます</li>
+                <li>暗号化にはAES-256を使用しています</li>
+                <li>アプリを削除すると、ローカルデータは消去されます</li>
+            </ul>
+
+            <h3>クラウドストレージ（有料プランのみ）</h3>
+            <ul>
+                <li>有料プランでクラウドバックアップを有効にした場合、以下がクラウドに保存されます：
+                    <ul>
+                        <li>フライト情報</li>
+                        <li>アプリ設定</li>
+                        <li>課金状態</li>
+                    </ul>
+                </li>
+                <li>データはFirebase（Google Cloud Platform）に保存されます</li>
+                <li>保存データは転送時および保存時に暗号化されます</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>情報の共有</h2>
+            <p>本アプリは、ユーザーの個人情報を以下の場合を除き第三者と共有しません：</p>
+            <ul>
+                <li>ユーザーの同意がある場合</li>
+                <li>法律により開示が求められた場合</li>
+                <li>サービス提供に必要な第三者サービス（上記記載）との連携</li>
+            </ul>
+            <p><strong>個人情報の販売は一切行いません。</strong></p>
+        </div>
+
+        <div class="content-section">
+            <h2>データの保持期間</h2>
+            <ul>
+                <li>ローカルデータ：アプリ削除まで</li>
+                <li>クラウドデータ：アカウント削除後30日以内に完全削除</li>
+                <li>分析データ：収集から14ヶ月後に自動削除</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>ユーザーの権利</h2>
+
+            <h3>データの確認</h3>
+            <p>アプリ内の設定画面から、保存されているデータを確認できます。</p>
+
+            <h3>データの削除</h3>
+            <ul>
+                <li><strong>ローカルデータ</strong>: アプリを削除することで完全に消去されます</li>
+                <li><strong>クラウドデータ</strong>: 設定画面の「アカウント削除」から削除できます</li>
+                <li><strong>分析データ</strong>: サポートにお問い合わせください</li>
+            </ul>
+
+            <h3>データのエクスポート</h3>
+            <p>設定画面から、保存されているフライト情報をJSON形式でエクスポートできます。</p>
+
+            <h3>オプトアウト</h3>
+            <ul>
+                <li>分析データの収集を無効にすることができます</li>
+                <li>クラウドバックアップはいつでも無効にできます</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>子どものプライバシー</h2>
+            <p>本アプリは、13歳未満の子どもから意図的に個人情報を収集することはありません。13歳未満のお子様が情報を提供された場合は、サポートまでご連絡ください。速やかに削除いたします。</p>
+        </div>
+
+        <div class="content-section">
+            <h2>セキュリティ</h2>
+            <p>本アプリは、ユーザーの情報を保護するために以下の対策を講じています：</p>
+            <ul>
+                <li>ローカルデータの暗号化（AES-256）</li>
+                <li>APIキーの暗号化保存</li>
+                <li>入力値のサニタイズ処理</li>
+                <li>HTTPS通信の使用</li>
+                <li>Firebase Security Rulesによるアクセス制御</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>変更について</h2>
+            <p>本プライバシーポリシーは、必要に応じて更新されることがあります。</p>
+            <ul>
+                <li>重要な変更がある場合は、アプリ内通知でお知らせします</li>
+                <li>変更履歴は本ポリシーの末尾に記載します</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>お問い合わせ</h2>
+            <p>本プライバシーポリシーに関するご質問は、以下までお問い合わせください：</p>
+            <ul>
+                <li>メール: <a href="mailto:support@flight-alarm.app">support@flight-alarm.app</a></li>
+                <li>ウェブサイト: <a href="https://flight-alarm.app/contact">https://flight-alarm.app/contact</a></li>
+                <li>GitHub: <a href="https://github.com/naruberio/fright_alarm_application">https://github.com/naruberio/fright_alarm_application</a></li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>同意</h2>
+            <p>本アプリを使用することにより、本プライバシーポリシーに同意したものとみなされます。</p>
+        </div>
+
+        <div class="content-section">
+            <h2>改訂履歴</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>バージョン</th>
+                        <th>日付</th>
+                        <th>変更内容</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.0</td>
+                        <td>2025-12-21</td>
+                        <td>課金情報、第三者サービス、データ削除方法を追加</td>
+                    </tr>
+                    <tr>
+                        <td>1.0</td>
+                        <td>2024-XX-XX</td>
+                        <td>初版作成</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- English Content -->
+    <div class="content" id="en" style="display: none;">
+
+        <div class="content-section">
+            <h2>Privacy Policy</h2>
+            <p>Last Updated: May 10, 2026</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Introduction</h2>
+            <p>"Triala - Trip Alarm" (the "App") respects user privacy and is committed to protecting personal information. This Privacy Policy explains what information the App collects and how it is used.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Information We Collect</h2>
+
+            <h3>1. User-Provided Information</h3>
+            <p>The App allows users to optionally enter:</p>
+            <ul>
+                <li>Flight information (flight number, departure time, airport name, etc.)</li>
+                <li>Travel time settings</li>
+                <li>AviationStack API key (optional)</li>
+            </ul>
+            <p>This information is <strong>stored only on the device</strong> and is not transmitted to external servers (except when cloud backup is enabled).</p>
+
+            <h3>2. Account Information (Premium Plan)</h3>
+            <p>When using the Premium Plan, we may collect:</p>
+            <ul>
+                <li>Email address (for account authentication)</li>
+                <li>Identifiers from authentication providers (Google, Apple Sign-In)</li>
+            </ul>
+
+            <h3>3. Automatically Collected Information</h3>
+            <p>The App may collect the following for service improvement:</p>
+            <ul>
+                <li>App usage (launch count, feature usage frequency)</li>
+                <li>Crash reports (technical information when errors occur)</li>
+                <li>Device type, OS version</li>
+            </ul>
+            <p><strong>We do NOT collect:</strong></p>
+            <ul>
+                <li>Location data</li>
+                <li>Contacts</li>
+                <li>Photos/Media</li>
+                <li>Advertising IDs</li>
+            </ul>
+
+            <h3>3.1. Calendar Data (FR-014 / FR-015)</h3>
+            <p>When you enable "Import from Calendar" or the automatic sync feature (Premium only), the App reads flight-related events from your iOS Calendar.</p>
+            <ul>
+                <li><strong>Data accessed</strong>: Event title, start/end time, location, description, URL, organizer email, calendar name</li>
+                <li><strong>Purpose</strong>: To extract flight numbers and boarding times for registration in Triala</li>
+                <li><strong>Processing</strong>: All processing happens locally on your device. No data is sent to our servers or any external servers</li>
+                <li><strong>Permission</strong>: You can grant or revoke calendar access at any time via iOS Settings → Triala → Calendars</li>
+                <li><strong>iOS 17+</strong>: Full Access permission is required due to Apple's privacy protection updates</li>
+                <li><strong>Opt-out</strong>: Disable via Settings → Calendar Sync → Auto-sync from Calendar inside the app</li>
+            </ul>
+
+            <h4>Examples of accessed data</h4>
+            <ul>
+                <li>Flight numbers in calendar entries (e.g., NH123, JL521)</li>
+                <li>Flight departure times</li>
+                <li>Calendar event URLs auto-generated from Apple Wallet boarding passes (used for local processing only)</li>
+            </ul>
+
+            <p><strong>Calendar-derived flight data is stored only in Triala's local storage (encrypted Hive database) and never transmitted externally.</strong></p>
+
+            <h3>4. Payment Information</h3>
+            <p>Payments are processed through the Apple App Store.</p>
+            <ul>
+                <li>We do not store credit card or payment information</li>
+                <li>Subscription management is handled by RevenueCat</li>
+                <li>Only anonymous user IDs and purchase information are sent to RevenueCat</li>
+            </ul>
+
+            <h3>5. External Service Communication</h3>
+            <p>The App may communicate with the following external services:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Purpose</th>
+                        <th>Information Sent</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>AviationStack API</td>
+                        <td>Flight search</td>
+                        <td>Flight number, date</td>
+                    </tr>
+                    <tr>
+                        <td>RevenueCat</td>
+                        <td>Subscription management</td>
+                        <td>Anonymous user ID, purchase info</td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Authentication</td>
+                        <td>Account authentication</td>
+                        <td>Email, auth token</td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Analytics</td>
+                        <td>Usage analysis</td>
+                        <td>Anonymous usage statistics</td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Crashlytics</td>
+                        <td>Crash analysis</td>
+                        <td>Error info, device info</td>
+                    </tr>
+                    <tr>
+                        <td>Firebase Firestore</td>
+                        <td>Cloud sync</td>
+                        <td>Flight information (Premium)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-section">
+            <h2>How We Use Information</h2>
+            <p>Collected information is used solely for:</p>
+            <ol>
+                <li>Calculating alarm times and sending notifications</li>
+                <li>Displaying flight information</li>
+                <li>Managing subscription status</li>
+                <li>Cloud backup (Premium Plan)</li>
+                <li>Service improvement and bug fixes</li>
+                <li>Customer support</li>
+            </ol>
+        </div>
+
+        <div class="content-section">
+            <h2>Data Storage</h2>
+
+            <h3>Local Storage</h3>
+            <ul>
+                <li>All flight information is encrypted and stored on your device</li>
+                <li>Encryption uses AES-256</li>
+                <li>Uninstalling the app deletes all local data</li>
+            </ul>
+
+            <h3>Cloud Storage (Premium Plan Only)</h3>
+            <ul>
+                <li>When cloud backup is enabled, the following is stored in the cloud:
+                    <ul>
+                        <li>Flight information</li>
+                        <li>App settings</li>
+                        <li>Subscription status</li>
+                    </ul>
+                </li>
+                <li>Data is stored on Firebase (Google Cloud Platform)</li>
+                <li>Data is encrypted in transit and at rest</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Information Sharing</h2>
+            <p>The App does not share personal information with third parties except:</p>
+            <ul>
+                <li>With user consent</li>
+                <li>When required by law</li>
+                <li>With third-party services necessary for operation (listed above)</li>
+            </ul>
+            <p><strong>We never sell personal information.</strong></p>
+        </div>
+
+        <div class="content-section">
+            <h2>Data Retention</h2>
+            <ul>
+                <li>Local data: Until app deletion</li>
+                <li>Cloud data: Deleted within 30 days after account deletion</li>
+                <li>Analytics data: Auto-deleted 14 months after collection</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>User Rights</h2>
+
+            <h3>Data Access</h3>
+            <p>View stored data through the app's settings screen.</p>
+
+            <h3>Data Deletion</h3>
+            <ul>
+                <li><strong>Local data</strong>: Completely deleted when uninstalling the app</li>
+                <li><strong>Cloud data</strong>: Delete through "Delete Account" in settings</li>
+                <li><strong>Analytics data</strong>: Contact support</li>
+            </ul>
+
+            <h3>Data Export</h3>
+            <p>Export stored flight information in JSON format from the settings screen.</p>
+
+            <h3>Opt-Out</h3>
+            <ul>
+                <li>You can disable analytics data collection</li>
+                <li>Cloud backup can be disabled at any time</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Children's Privacy</h2>
+            <p>The App does not knowingly collect personal information from children under 13. If a child under 13 has provided information, please contact support for immediate deletion.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Security</h2>
+            <p>The App implements the following security measures:</p>
+            <ul>
+                <li>Local data encryption (AES-256)</li>
+                <li>Encrypted API key storage</li>
+                <li>Input sanitization</li>
+                <li>HTTPS communication</li>
+                <li>Firebase Security Rules for access control</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Changes</h2>
+            <p>This Privacy Policy may be updated as needed.</p>
+            <ul>
+                <li>Significant changes will be notified within the app</li>
+                <li>Change history is listed at the end of this policy</li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Contact</h2>
+            <p>For questions about this Privacy Policy:</p>
+            <ul>
+                <li>Email: <a href="mailto:support@flight-alarm.app">support@flight-alarm.app</a></li>
+                <li>Website: <a href="https://flight-alarm.app/contact">https://flight-alarm.app/contact</a></li>
+                <li>GitHub: <a href="https://github.com/naruberio/fright_alarm_application">https://github.com/naruberio/fright_alarm_application</a></li>
+            </ul>
+        </div>
+
+        <div class="content-section">
+            <h2>Consent</h2>
+            <p>By using the App, you consent to this Privacy Policy.</p>
+        </div>
+
+        <div class="content-section">
+            <h2>Revision History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Version</th>
+                        <th>Date</th>
+                        <th>Changes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2.0</td>
+                        <td>2025-12-21</td>
+                        <td>Added payment info, third-party services, data deletion methods</td>
+                    </tr>
+                    <tr>
+                        <td>1.0</td>
+                        <td>2024-XX-XX</td>
+                        <td>Initial version</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>TriAla</h4>
+                <p style="color: #ccc;">フライトに乗り遅れない。<br>6回のアラームで確実に搭乗。</p>
+            </div>
+            <div class="footer-section">
+                <h4>リンク</h4>
+                <ul>
+                    <li><a href="index.html#features">機能</a></li>
+                    <li><a href="index.html#pricing">料金</a></li>
+                    <li><a href="support.html">サポート・FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>法的情報</h4>
+                <ul>
+                    <li><a href="privacy-policy.html">プライバシーポリシー</a></li>
+                    <li><a href="terms.html">利用規約</a></li>
+                    <li><a href="legal.html">特定商取引法に基づく表記</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>お問い合わせ</h4>
+                <ul>
+                    <li><a href="mailto:support@flight-alarm.app">support@flight-alarm.app</a></li>
+                    <li><a href="https://github.com/naruberio/fright_alarm_application">GitHub</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Flight Alarm App. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
